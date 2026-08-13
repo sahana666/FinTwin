@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
+import { profileApi } from "../services/api";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -41,26 +42,58 @@ const Login = () => {
     setError("");
 
     if (!form.email.trim()) {
-      setError("Please enter your email address.");
+      setError(
+        "Please enter your email address."
+      );
       return;
     }
 
     if (!form.password) {
-      setError("Please enter your password.");
+      setError(
+        "Please enter your password."
+      );
       return;
     }
 
     try {
       setLoading(true);
 
+      // Authenticate user
       await login(
         form.email.trim(),
         form.password
       );
 
-      navigate("/dashboard", {
-        replace: true,
-      });
+      /*
+       * Check whether this user already
+       * has a financial profile.
+       */
+      try {
+        await profileApi.get();
+
+        // Existing user with profile
+        navigate("/dashboard", {
+          replace: true,
+        });
+      } catch (profileError) {
+        /*
+         * 404 means the user is authenticated
+         * but has not created a financial profile yet.
+         */
+        if (
+          profileError?.response?.status ===
+          404
+        ) {
+          navigate("/settings", {
+            replace: true,
+          });
+
+          return;
+        }
+
+        // Any other profile/API error
+        throw profileError;
+      }
     } catch (err) {
       const message =
         err?.response?.data?.message ||
@@ -71,8 +104,6 @@ const Login = () => {
       setLoading(false);
     }
   };
-
-  
 
   return (
     <main className="min-h-screen bg-slate-950">

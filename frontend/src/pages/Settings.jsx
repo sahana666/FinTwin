@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+
 import {
   AlertCircle,
   CheckCircle2,
@@ -34,6 +40,9 @@ const Settings = () => {
   const [form, setForm] =
     useState(initialForm);
 
+  const [profileExists, setProfileExists] =
+    useState(false);
+
   const [loading, setLoading] =
     useState(true);
 
@@ -46,6 +55,12 @@ const Settings = () => {
   const [success, setSuccess] =
     useState("");
 
+  /*
+   * Load the user's financial profile.
+   *
+   * 200 = profile exists
+   * 404 = new user, profile does not exist yet
+   */
   const fetchProfile =
     useCallback(async () => {
       try {
@@ -58,27 +73,37 @@ const Settings = () => {
         const profile =
           response.data.data;
 
+        setProfileExists(true);
+
         setForm({
           monthlyIncome:
             profile.monthlyIncome ?? "",
+
           otherMonthlyIncome:
             profile.otherMonthlyIncome ?? "",
+
           monthlyFixedExpenses:
             profile.monthlyFixedExpenses ?? "",
+
           monthlyVariableExpenses:
             profile.monthlyVariableExpenses ??
             "",
+
           currentSavings:
             profile.currentSavings ?? "",
+
           emergencyFundTarget:
             profile.emergencyFundTarget ??
             "",
+
           monthlySavingsTarget:
             profile.monthlySavingsTarget ??
             "",
+
           riskTolerance:
             profile.riskTolerance ||
             "moderate",
+
           financialSituation:
             profile.financialSituation ||
             "employed",
@@ -88,6 +113,20 @@ const Settings = () => {
           "Profile loading error:",
           err
         );
+
+        /*
+         * A 404 is expected for a brand-new user.
+         * It means they simply haven't created
+         * their financial profile yet.
+         */
+        if (
+          err?.response?.status === 404
+        ) {
+          setProfileExists(false);
+          setForm(initialForm);
+          setError("");
+          return;
+        }
 
         setError(
           err?.response?.data?.message ||
@@ -268,24 +307,44 @@ const Settings = () => {
           form.financialSituation,
       };
 
-      await profileApi.update(
-        payload
-      );
+      /*
+       * Existing user:
+       * update the profile.
+       *
+       * New user:
+       * create the profile.
+       */
+      if (profileExists) {
+        await profileApi.update(
+          payload
+        );
 
-      setSuccess(
-        "Financial profile updated successfully."
-      );
+        setSuccess(
+          "Financial profile updated successfully."
+        );
+      } else {
+        await profileApi.create(
+          payload
+        );
 
+        setProfileExists(true);
+
+        setSuccess(
+          "Financial profile created successfully."
+        );
+      }
+
+      // Reload saved values
       await fetchProfile();
     } catch (err) {
       console.error(
-        "Profile update error:",
+        "Profile save error:",
         err
       );
 
       setError(
         err?.response?.data?.message ||
-          "Unable to update your financial profile."
+          "Unable to save your financial profile."
       );
     } finally {
       setSaving(false);
@@ -297,12 +356,15 @@ const Settings = () => {
       <div className="space-y-6">
         <div className="animate-pulse">
           <div className="h-4 w-24 rounded bg-slate-200" />
+
           <div className="mt-3 h-9 w-56 rounded bg-slate-200" />
+
           <div className="mt-3 h-5 w-96 max-w-full rounded bg-slate-200" />
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
           <div className="h-[650px] animate-pulse rounded-2xl bg-slate-200" />
+
           <div className="h-80 animate-pulse rounded-2xl bg-slate-200" />
         </div>
       </div>
@@ -311,20 +373,25 @@ const Settings = () => {
 
   return (
     <div className="space-y-6">
+
       {/* Header */}
       <section>
         <p className="text-sm font-semibold text-blue-600">
-          Account settings
+          {profileExists
+            ? "Account settings"
+            : "Welcome to FinTwin"}
         </p>
 
         <h1 className="mt-1 text-3xl font-semibold tracking-tight text-slate-950">
-          Financial profile
+          {profileExists
+            ? "Financial profile"
+            : "Set up your financial profile"}
         </h1>
 
         <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-500">
-          Keep your financial information up to date so
-          FinTwin can produce more accurate analysis and
-          projections.
+          {profileExists
+            ? "Keep your financial information up to date so FinTwin can produce more accurate analysis and projections."
+            : "Tell FinTwin about your finances so we can build your personalized financial dashboard."}
         </p>
       </section>
 
@@ -358,11 +425,13 @@ const Settings = () => {
       )}
 
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
+
         {/* Main form */}
         <form
           onSubmit={handleSubmit}
           className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
         >
+
           {/* Income */}
           <section>
             <div className="flex items-center gap-3">
@@ -615,7 +684,9 @@ const Settings = () => {
 
               {saving
                 ? "Saving..."
-                : "Save changes"}
+                : profileExists
+                ? "Save changes"
+                : "Create financial profile"}
             </button>
           </div>
         </form>
@@ -706,6 +777,7 @@ const Field = ({
   <div>
     <label className="mb-2 block text-sm font-medium text-slate-700">
       {label}
+
       {required && (
         <span className="ml-1 text-red-500">
           *
