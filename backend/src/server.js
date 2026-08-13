@@ -13,6 +13,8 @@ const liabilityRoutes = require("./routes/liabilityRoutes");
 const goalRoutes = require("./routes/goalRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
 const insightsRoutes = require("./routes/insightsRoutes");
+const notificationRoutes =
+  require("./routes/notificationRoutes");
 
 const app = express();
 
@@ -61,6 +63,10 @@ app.use(
 app.use(
   "/api/insights",
   insightsRoutes
+);
+app.use(
+  "/api/notifications",
+  notificationRoutes
 );
 
 
