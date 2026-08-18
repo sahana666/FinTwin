@@ -17,8 +17,15 @@
   <img src="https://img.shields.io/badge/Express.js-API-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express">
   <img src="https://img.shields.io/badge/MongoDB-Database-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB">
   <img src="https://img.shields.io/badge/Vercel-Deployed-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel">
-  <img src="https://img.shields.io/badge/Render-Backend-46E3B7?style=for-the-badge&logo=render&logoColor=black" alt="Render">
 </p>
+
+---
+
+## 🚀 Live Application
+
+### 🌐 FinTwin
+
+**https://fintwin-snowy.vercel.app/**
 
 ---
 
@@ -40,18 +47,6 @@ The application provides users with a clear view of their current financial posi
 - Generate personalized financial insights
 - Receive real-time financial notifications
 - Maintain a secure, personalized financial profile
-
----
-
-# 🚀 Live Application
-
-### 🌐 Frontend
-
-**https://fintwin-snowy.vercel.app/**
-
-### ⚙️ Backend API
-
-**https://fintwin-backend-msj3.onrender.com/**
 
 ---
 
@@ -324,9 +319,9 @@ These settings help FinTwin provide a more personalized financial experience.
 
 ```text
                  ┌─────────────────────────┐
-                 │        FIN TWIN          │
+                 │        FIN TWIN         │
                  │ Financial Intelligence  │
-                 │        Platform          │
+                 │        Platform         │
                  └────────────┬────────────┘
                               │
           ┌───────────────────┼───────────────────┐
@@ -435,11 +430,10 @@ Used for persistent storage of:
 
 ## Deployment
 
-| Service           | Usage                  |
-| ----------------- | ---------------------- |
-| **Vercel**        | Frontend deployment    |
-| **Render**        | Backend API deployment |
-| **MongoDB Atlas** | Cloud database         |
+| Service           | Usage               |
+| ----------------- | ------------------- |
+| **Vercel**        | Frontend deployment |
+| **MongoDB Atlas** | Cloud database      |
 
 ---
 
@@ -497,44 +491,6 @@ FinTwin implements several security practices for protecting user accounts and a
 - `.env` files excluded from version control
 
 > API keys, passwords, database credentials, and other secrets should never be committed to GitHub.
-
----
-
-# 📸 Screenshots
-
-Add your screenshots to a `screenshots` folder in the repository and update the filenames below.
-
-### 🏠 Financial Dashboard
-
-![FinTwin Dashboard](screenshots/dashboard.png)
-
-### 💳 Transactions
-
-![FinTwin Transactions](screenshots/transactions.png)
-
-### 💰 Assets
-
-![FinTwin Assets](screenshots/assets.png)
-
-### 💸 Liabilities
-
-![FinTwin Liabilities](screenshots/liabilities.png)
-
-### 🎯 Financial Goals
-
-![FinTwin Goals](screenshots/goals.png)
-
-### 🔮 Scenario Simulator
-
-![FinTwin Simulator](screenshots/simulator.png)
-
-### 🧠 Financial Insights
-
-![FinTwin Insights](screenshots/insights.png)
-
-### 🔔 Notifications
-
-![FinTwin Notifications](screenshots/notifications.png)
 
 ---
 
@@ -634,41 +590,6 @@ The frontend will start using the Vite development server.
 
 ---
 
-# 🌍 Deployment
-
-FinTwin is deployed using a modern cloud-based architecture.
-
-```text
-                 ┌─────────────────┐
-                 │     Vercel      │
-                 │    Frontend     │
-                 └────────┬────────┘
-                          │
-                          │ API Requests
-                          ▼
-                 ┌─────────────────┐
-                 │     Render      │
-                 │     Backend     │
-                 └────────┬────────┘
-                          │
-                          │ Database
-                          ▼
-                 ┌─────────────────┐
-                 │ MongoDB Atlas   │
-                 │    Database     │
-                 └─────────────────┘
-```
-
-### Production Links
-
-**Frontend:**
-https://fintwin-snowy.vercel.app/
-
-**Backend:**
-https://fintwin-backend-msj3.onrender.com/
-
----
-
 # 📚 What I Learned
 
 Building FinTwin provided hands-on experience with real-world full-stack application development.
@@ -704,7 +625,6 @@ Building FinTwin provided hands-on experience with real-world full-stack applica
 ### Deployment
 
 - Deploying frontend applications with Vercel
-- Deploying backend services with Render
 - Connecting production frontend and backend services
 - Managing environment variables
 - Configuring cloud database connectivity
