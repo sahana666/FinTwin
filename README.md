@@ -668,11 +668,10 @@ Users should independently verify financial information and consult a qualified 
 
 **Computer Science Engineering Student**
 
-Interested in:
+Passionate about:
 
 - Software Development
 - Full-Stack Engineering
-- Java, C, Python
 - AI & Intelligent Applications
 
 ### Connect With Me
