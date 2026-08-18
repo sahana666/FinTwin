@@ -672,7 +672,7 @@ Interested in:
 
 - Software Development
 - Full-Stack Engineering
-- Java,C,Python
+- Java, C, Python
 - AI & Intelligent Applications
 
 ### Connect With Me
