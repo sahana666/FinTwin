@@ -694,3 +694,10 @@ If you found this project interesting, consider giving the repository a ⭐ on G
 <p align="center">
   <b>Built with React, Node.js, Express, MongoDB and a focus on solving real-world financial problems. 🚀</b>
 </p>
+## Troubleshooting
+
+If the application fails to connect to MongoDB:
+
+- Check whether your MongoDB connection string is correct.
+- Verify that your MongoDB Atlas network access allows the connection.
+- Ensure the backend server is running.
